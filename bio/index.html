@@ -91,9 +91,9 @@ body.modal-open{overflow:hidden}
 </div></div>
 <p class="intro">Como podemos ajudar você hoje?</p>
 <nav class="links" aria-label="Nossos links">
-  <button class="link" type="button" data-panel="sobre"><span class="link-icon" aria-hidden="true">✧</span><span class="link-copy"><strong>Sobre Nós</strong><small>Conheça a E&R e nosso compromisso</small></span><span class="chevron" aria-hidden="true">›</span></button>
-  <button class="link" type="button" data-panel="servicos"><span class="link-icon" aria-hidden="true">⚙</span><span class="link-copy"><strong>Serviços</strong><small>Soluções e reparos para o seu celular</small></span><span class="chevron" aria-hidden="true">›</span></button>
-  <button class="link" type="button" data-panel="destaques"><span class="link-icon" aria-hidden="true">✦</span><span class="link-copy"><strong>Destaques</strong><small>Cuidado, confiança e diferenciais</small></span><span class="chevron" aria-hidden="true">›</span></button>
+  <a class="link" href="https://er-assistencia-tecnica.pages.dev/#sobre" aria-label="Abrir seção sobre no site completo"><span class="link-icon" aria-hidden="true">✧</span><span class="link-copy"><strong>Sobre Nós</strong><small>Conheça a E&R e nosso compromisso</small></span><span class="chevron" aria-hidden="true">›</span></a>
+  <a class="link" href="https://er-assistencia-tecnica.pages.dev/#servicos" aria-label="Abrir seção servicos no site completo"><span class="link-icon" aria-hidden="true">⚙</span><span class="link-copy"><strong>Serviços</strong><small>Soluções e reparos para o seu celular</small></span><span class="chevron" aria-hidden="true">›</span></a>
+  <a class="link" href="https://er-assistencia-tecnica.pages.dev/#diferenciais" aria-label="Abrir seção destaques no site completo"><span class="link-icon" aria-hidden="true">✦</span><span class="link-copy"><strong>Destaques</strong><small>Cuidado, confiança e diferenciais</small></span><span class="chevron" aria-hidden="true">›</span></a>
   <button class="link whatsapp" type="button" data-panel="orcamento"><span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.05 0C5.44 0 .06 5.37.06 11.98c0 2.11.55 4.17 1.61 5.98L0 24l6.2-1.63a12.02 12.02 0 0 0 5.84 1.49h.01c6.61 0 11.99-5.38 11.99-11.99 0-3.2-1.24-6.2-3.52-8.39ZM12.05 21.8c-1.78 0-3.53-.48-5.06-1.38l-.36-.21-3.68.97.98-3.58-.23-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.8 9.8 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.18-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46s1.06 2.85 1.2 3.05c.15.2 2.09 3.2 5.06 4.48.71.3 1.26.49 1.69.62.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span><span class="link-copy"><strong>Solicitar orçamento</strong><small>Atendimento via WhatsApp</small></span><span class="chevron" aria-hidden="true">›</span></button>
 </nav>
 <div class="social-footer"><a href="https://www.instagram.com/er.assistenciatecnica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da E&R Assistência Técnica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>@er.assistenciatecnica</a></div>
@@ -106,51 +106,32 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 <script>
-const WHATSAPP_NUMBER=''; // Adicionar número oficial com DDI e DDD, somente dígitos.
+const WHATSAPP_NUMBER=''; // Preencher com o número oficial da E&R: 55 + DDD + número, apenas dígitos.
 const modal=document.getElementById('modal');
-const title=document.getElementById('dialog-title');
-const desc=document.getElementById('dialog-desc');
-const body=document.getElementById('dialog-content');
+const dialogTitle=document.getElementById('dialog-title');
+const dialogDesc=document.getElementById('dialog-desc');
+const dialogContent=document.getElementById('dialog-content');
 let lastFocus=null;
-const panels={
-  sobre:{title:'Sobre Nós',desc:'Conheça a E&R Assistência Técnica.',items:[
-    ['Nosso propósito','Cuidar do seu aparelho com atenção, transparência e soluções adequadas a cada necessidade.'],
-    ['Compromisso','Uma experiência de atendimento simples, organizada e focada na confiança do cliente.']
-  ]},
-  servicos:{title:'Nossos Serviços',desc:'Escolha o reparo que você procura.',items:[
-    ['Troca de tela','Para telas trincadas, imagens comprometidas ou falhas no toque.'],
-    ['Troca de bateria','Para celulares com pouca autonomia ou problemas de carga.'],
-    ['Conector de carga','Avaliação de mau contato ou dificuldades ao carregar.'],
-    ['Diagnóstico e outros reparos','Consulte a disponibilidade do atendimento para seu aparelho.']
-  ]},
-  destaques:{title:'Destaques E&R',desc:'O que valorizamos em cada atendimento.',items:[
-    ['Cuidado','Atenção aos detalhes do aparelho e às necessidades de cada cliente.'],
-    ['Confiança','Orientação clara durante o atendimento.'],
-    ['Tecnologia','Soluções para problemas comuns do dia a dia.'],
-    ['Qualidade','Compromisso com um atendimento cuidadoso.'],
-    ['Garantia anunciada','As referências da E&R destacam seis meses de garantia. Consulte as condições aplicáveis ao serviço.']
-  ]}
-};
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openPanel(key,button){
- lastFocus=button;const panel=panels[key];title.textContent=panel?panel.title:'Solicitar orçamento';desc.textContent=panel?panel.desc:'Preencha os dados para agilizar o atendimento da E&R.';
- if(panel){body.innerHTML='<div class="panel-list">'+panel.items.map(([heading,copy])=>'<div class="panel-item"><strong>'+escapeHtml(heading)+'</strong><p>'+escapeHtml(copy)+'</p></div>').join('')+'</div><button type="button" id="panel-action" class="action">Solicitar orçamento</button>';document.getElementById('panel-action').addEventListener('click',()=>openPanel('orcamento',lastFocus));}
- else {body.innerHTML='<form id="request-form" class="form"><label for="name">Seu nome *</label><input id="name" name="name" required maxlength="90" autocomplete="name" placeholder="Como podemos chamar você?"><label for="service">Tipo de serviço *</label><select id="service" name="service" required><option value="">Selecione o serviço</option><option>Troca de tela</option><option>Troca de bateria</option><option>Conector de carga</option><option>Diagnóstico / outro reparo</option></select><label for="notes">Observação</label><textarea id="notes" name="notes" maxlength="600" placeholder="Modelo do aparelho e o problema apresentado (opcional)"></textarea><button class="action" type="submit">Preparar solicitação</button><p class="note" id="form-feedback">O envio direto ao WhatsApp será habilitado após configurar o número oficial.</p></form>';document.getElementById('request-form').addEventListener('submit',submitRequest);}
+function openRequest(button){
+ lastFocus=button;dialogTitle.textContent='Solicitar orçamento';dialogDesc.textContent='Preencha os dados para agilizar o atendimento da E&R.';
+ dialogContent.innerHTML='<form id="request-form" class="form"><label for="name">Seu nome *</label><input id="name" name="name" required maxlength="90" autocomplete="name" placeholder="Como podemos chamar você?"><label for="service">Tipo de serviço *</label><select id="service" name="service" required><option value="">Selecione o serviço</option><option>Troca de tela</option><option>Troca de bateria</option><option>Conector de carga</option><option>Diagnóstico / outro reparo</option></select><label for="notes">Observação</label><textarea id="notes" name="notes" maxlength="600" placeholder="Modelo do aparelho e o problema apresentado (opcional)"></textarea><button class="action" type="submit">Enviar via WhatsApp</button><p class="note" id="form-feedback">A mensagem será aberta no WhatsApp. O destinatário da E&R será definido assim que o número oficial for configurado.</p></form>';
+ document.getElementById('request-form').addEventListener('submit',sendWhatsApp);
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');document.getElementById('close').focus();
 }
-function closePanel(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');lastFocus?.focus()}
-document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel,b)));
-document.getElementById('close').addEventListener('click',closePanel);
-modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closePanel()});
-async function submitRequest(event){
- event.preventDefault();const form=event.currentTarget;const name=form.elements.name.value.trim();const service=form.elements.service.value;const notes=form.elements.notes.value.trim();
+function closeRequest(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(lastFocus)lastFocus.focus()}
+document.querySelector('[data-panel="orcamento"]').addEventListener('click',e=>openRequest(e.currentTarget));
+document.getElementById('close').addEventListener('click',closeRequest);
+modal.addEventListener('click',e=>{if(e.target===modal)closeRequest()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeRequest()});
+function sendWhatsApp(e){
+ e.preventDefault();
+ const form=e.currentTarget;
+ const name=form.elements.name.value.trim(),service=form.elements.service.value,notes=form.elements.notes.value.trim();
  if(!name||!service){form.reportValidity();return}
  const msg='Olá! Gostaria de solicitar um orçamento na E&R Assistência Técnica.\nNome: '+name+'\nServiço desejado: '+service+'\nObservações: '+(notes||'Não informadas');
- if(WHATSAPP_NUMBER){const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);window.location.assign(url);return}
- const feedback=document.getElementById('form-feedback');
- try{await navigator.clipboard.writeText(msg);feedback.textContent='Mensagem copiada! Envie pelo Direct do Instagram enquanto o WhatsApp é configurado.';}
- catch{feedback.textContent='Copie a mensagem abaixo e envie pelo Instagram.';const ta=document.createElement('textarea');ta.value=msg;ta.readOnly=true;ta.style.marginTop='12px';form.appendChild(ta);ta.focus();ta.select();}
+ const number=WHATSAPP_NUMBER.replace(/\D/g,'');
+ const url=number?'https://api.whatsapp.com/send?phone='+number+'&text='+encodeURIComponent(msg):'https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
+ window.location.href=url;
 }
 </script>
 </body>
